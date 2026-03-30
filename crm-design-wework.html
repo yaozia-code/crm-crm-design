@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>装修设计 CRM - 企业微信版 UI 设计稿</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f0f2f5;
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #262626;
+            margin-bottom: 40px;
+            font-size: 24px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #595959;
+            margin-bottom: 40px;
+            font-size: 18px;
+            font-weight: normal;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            justify-items: center;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 400px;
+            height: 750px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #595959;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            color: #07c160;
+        }
+
+        .more-btn {
+            color: #8c8c8c;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .customer-info {
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .customer-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .customer-detail {
+            font-size: 13px;
+            color: #595959;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sop-section {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .sop-title {
+            font-size: 13px;
+            color: #262626;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #07c160, #34d17b);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .todo-section {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #262626;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .add-btn {
+            color: #07c160;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .todo-checkbox {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #d9d9d9;
+            border-radius: 3px;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .todo-checkbox.checked {
+            background: #07c160;
+            border-color: #07c160;
+            position: relative;
+        }
+
+        .todo-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            top: -1px;
+            left: 2px;
+        }
+
+        .todo-content {
+            flex: 1;
+        }
+
+        .todo-text {
+            font-size: 13px;
+            color: #262626;
+            margin-bottom: 2px;
+        }
+
+        .todo-time {
+            font-size: 11px;
+            color: #8c8c8c;
+        }
+
+        .todo-time.overdue {
+            color: #f5222d;
+        }
+
+        /* Chat Analysis Section - WeWork Unique */
+        .chat-section {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .chat-message {
+            background: #f6ffed;
+            border-left: 3px solid #07c160;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .chat-sender {
+            font-size: 12px;
+            color: #8c8c8c;
+            margin-bottom: 4px;
+        }
+
+        .chat-content {
+            font-size: 13px;
+            color: #262626;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .ai-analysis {
+            background: #fff7e6;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .ai-title {
+            font-size: 12px;
+            color: #fa8c16;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .analysis-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: #595959;
+        }
+
+        .analysis-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-right: 4px;
+            margin-bottom: 4px;
+        }
+
+        .tag.orange {
+            background: #fff7e6;
+            color: #fa8c16;
+        }
+
+        .tag.red {
+            background: #fff1f0;
+            color: #f5222d;
+        }
+
+        .sentiment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .sentiment-badge.neutral {
+            background: #f5f5f5;
+            color: #595959;
+        }
+
+        .sentiment-badge.negative {
+            background: #fff1f0;
+            color: #f5222d;
+        }
+
+        /* Script Recommendation - WeWork Unique */
+        .script-section {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .script-card {
+            background: linear-gradient(135deg, #e6f7ff 0%, #f0f5ff 100%);
+            border: 1px solid #91d5ff;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .script-content {
+            font-size: 13px;
+            color: #262626;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .script-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .script-btn {
+            flex: 1;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+
+        .script-btn.primary {
+            background: #07c160;
+            color: white;
+            border-color: #07c160;
+        }
+
+        .script-btn:hover {
+            opacity: 0.8;
+            transform: translateY(-1px);
+        }
+
+        .action-suggestions {
+            margin-top: 12px;
+            padding: 8px;
+            background: #fafafa;
+            border-radius: 6px;
+        }
+
+        .suggestion-title {
+            font-size: 11px;
+            color: #8c8c8c;
+            margin-bottom: 6px;
+        }
+
+        .suggestion-item {
+            font-size: 12px;
+            color: #595959;
+            margin-bottom: 4px;
+            padding-left: 12px;
+            position: relative;
+        }
+
+        .suggestion-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #07c160;
+        }
+
+        .action-buttons {
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .action-btn {
+            height: 48px;
+            border-radius: 8px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            border-color: #07c160;
+            color: #07c160;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(7,193,96,0.2);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        .action-icon {
+            font-size: 20px;
+        }
+
+        .action-label {
+            font-size: 12px;
+            color: #595959;
+        }
+
+        .action-btn:hover .action-label {
+            color: #07c160;
+        }
+
+        .recent-followup {
+            padding: 12px 16px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .followup-item {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .followup-time {
+            font-size: 11px;
+            color: #8c8c8c;
+            margin-bottom: 4px;
+        }
+
+        .followup-content {
+            font-size: 13px;
+            color: #595959;
+            line-height: 1.5;
+        }
+
+        /* Quality Check Dashboard - WeWork Unique */
+        .quality-dashboard {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .dashboard-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #262626;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .filter-select {
+            height: 32px;
+            padding: 0 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #595959;
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #8c8c8c;
+            margin-bottom: 8px;
+        }
+
+        .stat-trend {
+            font-size: 12px;
+        }
+
+        .stat-trend.up {
+            color: #07c160;
+        }
+
+        .stat-trend.down {
+            color: #f5222d;
+        }
+
+        .quality-list {
+            margin-top: 24px;
+        }
+
+        .quality-item {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .quality-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .quality-meta {
+            font-size: 13px;
+            color: #8c8c8c;
+        }
+
+        .quality-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .score-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .score-badge.excellent {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+
+        .score-badge.good {
+            background: #fff7e6;
+            color: #fa8c16;
+        }
+
+        .score-badge.fail {
+            background: #fff1f0;
+            color: #f5222d;
+        }
+
+        .quality-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .detail-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .detail-tag.success {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+
+        .detail-tag.error {
+            background: #fff1f0;
+            color: #f5222d;
+        }
+
+        .detail-tag.warning {
+            background: #fff7e6;
+            color: #fa8c16;
+        }
+
+        .quality-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-link {
+            color: #07c160;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .page-label {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #262626;
+        }
+
+        /* Conversation Detail */
+        .conversation-detail {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+
+        .conversation-messages {
+            margin-top: 24px;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .message-bubble.customer {
+            background: #f0f2f5;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-bubble.sales {
+            background: #e6f7ff;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .message-sender {
+            font-size: 12px;
+            font-weight: 600;
+            color: #262626;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #8c8c8c;
+        }
+
+        .message-content {
+            font-size: 14px;
+            color: #262626;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .message-ai {
+            font-size: 11px;
+            color: #8c8c8c;
+            padding-top: 8px;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .report-card {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .report-score {
+            font-size: 32px;
+            font-weight: 600;
+            color: #52c41a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .report-section {
+            margin-bottom: 16px;
+        }
+
+        .report-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 8px;
+        }
+
+        .report-list {
+            list-style: none;
+        }
+
+        .report-list li {
+            font-size: 13px;
+            color: #595959;
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .report-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #52c41a;
+        }
+
+        .report-list li.warning::before {
+            content: '⚠️';
+            color: #fa8c16;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📗 装修设计 CRM - 企业微信版 UI 设计稿</h1>
+        <h2>会话存档 + 实时话术推荐 + 会话质检</h2>
+        
+        <div class="preview-grid">
+            <!-- WeWork Sidebar -->
+            <div>
+                <div class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="back-btn">
+                            <span>🔙</span>
+                            <span>返回</span>
+                        </div>
+                        <div class="more-btn">⋮</div>
+                    </div>
+
+                    <div class="customer-info">
+                        <div class="customer-name">
+                            <span>👤</span>
+                            <span>李小姐</span>
+                        </div>
+                        <div class="customer-detail">
+                            <span>📍</span>
+                            <span>阳光花园 3-2-1201</span>
+                        </div>
+                        <div class="customer-detail">
+                            <span>📐</span>
+                            <span>120㎡</span>
+                            <span style="margin: 0 8px;">|</span>
+                            <span>💰</span>
+                            <span>预算 25 万</span>
+                        </div>
+                        <div class="customer-detail">
+                            <span>🏷️</span>
+                            <span>现代简约</span>
+                            <span style="margin: 0 8px;">|</span>
+                            <span>三口之家</span>
+                        </div>
+                    </div>
+
+                    <div class="sop-section">
+                        <div class="sop-title">
+                            <span>📊 当前阶段：需求探询</span>
+                            <span style="color: #8c8c8c;">Day 2/3</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 33%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="todo-section">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <span>⏰</span>
+                                <span>待办事项</span>
+                            </div>
+                            <div class="add-btn">+ 新增</div>
+                        </div>
+                        
+                        <div class="todo-item">
+                            <div class="todo-checkbox"></div>
+                            <div class="todo-content">
+                                <div class="todo-text">发送需求问卷</div>
+                                <div class="todo-time">今天内</div>
+                            </div>
+                        </div>
+
+                        <div class="todo-item">
+                            <div class="todo-checkbox"></div>
+                            <div class="todo-content">
+                                <div class="todo-text">电话沟通 15 分钟</div>
+                                <div class="todo-time">今天内</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Analysis - Unique to WeWork -->
+                    <div class="chat-section">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <span>💬</span>
+                                <span>最近聊天</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-message">
+                            <div class="chat-sender">[客户] 刚才 14:23</div>
+                            <div class="chat-content">
+                                "你们价格有点高，我还在比较 XX 公司，他们报价比你们低 3 万"
+                            </div>
+                            
+                            <div class="ai-analysis">
+                                <div class="ai-title">🤖 AI 实时分析</div>
+                                <div class="analysis-row">
+                                    <span>意图标签：</span>
+                                    <div>
+                                        <span class="tag orange">🏷️ 价格异议</span>
+                                        <span class="tag orange">🏷️ 多家比较</span>
+                                    </div>
+                                </div>
+                                <div class="analysis-row">
+                                    <span>情感分析：</span>
+                                    <span class="sentiment-badge negative">😐 中性偏负面 (78%)</span>
+                                </div>
+                                <div class="analysis-row">
+                                    <span>风险评估：</span>
+                                    <span class="tag red">🟠 流失风险中等</span>
+                                </div>
+                                <div class="analysis-row">
+                                    <span>关键信息：</span>
+                                    <span>竞品：XX 公司 | 价差：3 万</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Script Recommendation - Unique to WeWork -->
+                    <div class="script-section">
+                        <div class="section-header">
+                            <div class="section-title">
+                                <span>💡</span>
+                                <span>推荐话术</span>
+                            </div>
+                        </div>
+                        
+                        <div class="script-card">
+                            <div class="script-content">
+                                理解的，建议您重点对比这几点：材料品牌、工艺标准、售后保障、是否有增项。<br><br>
+                                我们用的是 XX 品牌的 E0 级板材，环保等级更高；水电质保 10 年，行业平均只有 5 年。<br><br>
+                                如果您预算有限，我们可以调整部分材料档次，比如地板从实木改为复合，能省约¥1.5 万，您看可以吗？
+                            </div>
+                            <div class="script-actions">
+                                <button class="script-btn primary" onclick="copyScript()">
+                                    <span>📋</span>
+                                    <span>复制</span>
+                                </button>
+                                <button class="script-btn">
+                                    <span>🔄</span>
+                                    <span>换一条</span>
+                                </button>
+                            </div>
+                            
+                            <div class="action-suggestions">
+                                <div class="suggestion-title">⚠️ 建议行动：</div>
+                                <div class="suggestion-item">今天内电话回访，邀请参观工地</div>
+                                <div class="suggestion-item">准备 3 个相似案例，强调性价比</div>
+                                <div class="suggestion-item">申请特别优惠（需经理审批）</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div class="action-btn">
+                            <div class="action-icon">📞</div>
+                            <div class="action-label">拨打电话</div>
+                        </div>
+                        <div class="action-btn">
+                            <div class="action-icon">📅</div>
+                            <div class="action-label">预约量房</div>
+                        </div>
+                        <div class="action-btn">
+                            <div class="action-icon">✏️</div>
+                            <div class="action-label">编辑档案</div>
+                        </div>
+                        <div class="action-btn">
+                            <div class="action-icon">📊</div>
+                            <div class="action-label">查看详情</div>
+                        </div>
+                    </div>
+
+                    <div class="recent-followup">
+                        <div class="followup-item">
+                            <div class="followup-time">昨天 15:30 · 微信聊天</div>
+                            <div class="followup-content">
+                                客户对方案基本满意，觉得价格有点高，希望能优惠到 25 万以内。已约明天下午 2 点上门量房...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-label">企微侧边栏（含实时聊天分析 + 话术推荐）</div>
+            </div>
+
+            <!-- Quality Check Dashboard -->
+            <div>
+                <div class="quality-dashboard">
+                    <div class="dashboard-header">
+                        <div class="dashboard-title">📊 会话质检</div>
+                        <div class="filter-group">
+                            <select class="filter-select">
+                                <option>日期范围：本周</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>销售人员：全部</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">358 条</div>
+                            <div class="stat-label">质检会话</div>
+                            <div class="stat-trend up">↑ 12%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">82.5 分</div>
+                            <div class="stat-label">平均分</div>
+                            <div class="stat-trend up">↑ 2.3</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">45%</div>
+                            <div class="stat-label">优秀率</div>
+                            <div class="stat-trend up">↑ 5%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">12 人</div>
+                            <div class="stat-label">需改进</div>
+                            <div class="stat-trend down">↓ 3 人</div>
+                        </div>
+                    </div>
+
+                    <div class="quality-list">
+                        <div class="quality-item">
+                            <div class="quality-header">
+                                <div class="quality-meta">2026-03-30 14:23 | 张三 - 李小姐 | 价格异议处理</div>
+                                <div class="quality-score">
+                                    <span class="score-badge excellent">🟢 92 分 (优秀)</span>
+                                </div>
+                            </div>
+                            <div class="quality-details">
+                                <span class="detail-tag success">✅ 响应及时 (2 分钟)</span>
+                                <span class="detail-tag success">✅ 使用推荐话术</span>
+                                <span class="detail-tag success">✅ 关键信息完整</span>
+                                <span class="detail-tag warning">⚠️ 未邀请参观工地</span>
+                            </div>
+                            <div class="quality-actions">
+                                <span class="action-link">📄 查看对话详情</span>
+                                <span class="action-link" style="margin-left: 12px;">📊 下载报告</span>
+                            </div>
+                        </div>
+
+                        <div class="quality-item">
+                            <div class="quality-header">
+                                <div class="quality-meta">2026-03-30 11:05 | 李四 - 钱先生 | 需求探询</div>
+                                <div class="quality-score">
+                                    <span class="score-badge good">🟠 68 分 (合格)</span>
+                                </div>
+                            </div>
+                            <div class="quality-details">
+                                <span class="detail-tag success">✅ 态度友好</span>
+                                <span class="detail-tag error">❌ 响应超时 (18 分钟)</span>
+                                <span class="detail-tag error">❌ 未询问预算</span>
+                                <span class="detail-tag error">❌ 未询问装修时间</span>
+                            </div>
+                            <div class="quality-actions">
+                                <span class="action-link">📄 查看对话详情</span>
+                                <span class="action-link" style="margin-left: 12px;">🎓 安排培训</span>
+                            </div>
+                        </div>
+
+                        <div class="quality-item">
+                            <div class="quality-header">
+                                <div class="quality-meta">2026-03-29 16:42 | 王五 - 赵女士 | 跟进不及时</div>
+                                <div class="quality-score">
+                                    <span class="score-badge fail">🔴 45 分 (需改进)</span>
+                                </div>
+                            </div>
+                            <div class="quality-details">
+                                <span class="detail-tag error">❌ 超过 3 天未跟进</span>
+                                <span class="detail-tag error">❌ 客户表达"再比较"未及时处理</span>
+                                <span class="detail-tag error">❌ 未使用推荐话术</span>
+                            </div>
+                            <div class="quality-actions">
+                                <span class="action-link">📄 查看对话详情</span>
+                                <span class="action-link" style="margin-left: 12px;">⚠️ 发起警告</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-label">管理后台 - 会话质检（企微独有）</div>
+            </div>
+        </div>
+
+        <!-- Conversation Detail -->
+        <div class="conversation-detail">
+            <div class="dashboard-header">
+                <div class="dashboard-title">💬 对话详情 - 张三 - 李小姐 | 2026-03-30 14:23</div>
+                <button class="footer-btn" style="width: auto; padding: 0 16px;" onclick="window.print()">📥 导出 PDF</button>
+            </div>
+
+            <div class="report-card">
+                <div class="report-score">
+                    <span>综合评分：92 分 (优秀) 🟢</span>
+                </div>
+                
+                <div class="report-section">
+                    <div class="report-section-title">得分项：</div>
+                    <ul class="report-list">
+                        <li>响应及时：2 分钟 (+10 分)</li>
+                        <li>使用推荐话术：是 (+10 分)</li>
+                        <li>关键信息完整：预算、小区、面积 (+15 分)</li>
+                        <li>无敏感词：是 (+20 分)</li>
+                        <li>客户情感上升：中性→正面 (+15 分)</li>
+                    </ul>
+                </div>
+
+                <div class="report-section">
+                    <div class="report-section-title">扣分项：</div>
+                    <ul class="report-list">
+                        <li class="warning">未邀请参观工地：(-5 分)</li>
+                    </ul>
+                </div>
+
+                <div class="report-section">
+                    <div class="report-section-title">改进建议：</div>
+                    <ul class="report-list">
+                        <li class="warning">建议在处理价格异议后，主动邀请客户参观工地，增强信任感。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="conversation-messages">
+                <div class="message-bubble customer">
+                    <div class="message-header">
+                        <span class="message-sender">[客户]</span>
+                        <span class="message-time">14:23</span>
+                    </div>
+                    <div class="message-content">
+                        你们价格有点高，XX 公司比你们便宜 3 万
+                    </div>
+                    <div class="message-ai">
+                        🤖 AI 标注：价格异议 + 多家比较 | 情感：负面
+                    </div>
+                </div>
+
+                <div class="message-bubble sales">
+                    <div class="message-header">
+                        <span class="message-sender">[张三]</span>
+                        <span class="message-time">14:25</span>
+                    </div>
+                    <div class="message-content">
+                        理解的，建议您重点对比这几点：材料品牌、工艺标准、售后保障、是否有增项。我们用的是 XX 品牌的 E0 级板材，环保等级更高；水电质保 10 年，行业平均只有 5 年。如果您预算有限，我们可以调整部分材料档次，比如地板从实木改为复合，能省约¥1.5 万，您看可以吗？
+                    </div>
+                    <div class="message-ai">
+                        ✅ AI 标注：使用推荐话术 | 情感：专业、耐心
+                    </div>
+                </div>
+
+                <div class="message-bubble customer">
+                    <div class="message-header">
+                        <span class="message-sender">[客户]</span>
+                        <span class="message-time">14:28</span>
+                    </div>
+                    <div class="message-content">
+                        那你们有工地可以参观吗？想看看实际效果
+                    </div>
+                    <div class="message-ai">
+                        🤖 AI 标注：意向信号 | 情感：中性偏正面
+                    </div>
+                </div>
+
+                <div class="message-bubble sales">
+                    <div class="message-header">
+                        <span class="message-sender">[张三]</span>
+                        <span class="message-time">14:30</span>
+                    </div>
+                    <div class="message-content">
+                        有的！这周六上午我们在阳光花园有一个工地开放日，正在做水电验收，您可以来看看我们的工艺。我帮您预约一下？
+                    </div>
+                    <div class="message-ai">
+                        ⚠️ AI 标注：未明确邀请具体时间，建议改进
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Checkbox interaction
+        document.querySelectorAll('.todo-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('click', function() {
+                this.classList.toggle('checked');
+                const todoText = this.nextElementSibling.querySelector('.todo-text');
+                if (this.classList.contains('checked')) {
+                    todoText.style.textDecoration = 'line-through';
+                    todoText.style.color = '#8c8c8c';
+                } else {
+                    todoText.style.textDecoration = 'none';
+                    todoText.style.color = '#262626';
+                }
+            });
+        });
+
+        // Copy script
+        function copyScript() {
+            const scriptText = "理解的，建议您重点对比这几点：材料品牌、工艺标准、售后保障、是否有增项。\n\n我们用的是 XX 品牌的 E0 级板材，环保等级更高；水电质保 10 年，行业平均只有 5 年。\n\n如果您预算有限，我们可以调整部分材料档次，比如地板从实木改为复合，能省约¥1.5 万，您看可以吗？";
+            
+            navigator.clipboard.writeText(scriptText).then(() => {
+                showToast('✅ 已复制到剪贴板');
+            });
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 24px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                font-size: 14px;
+                color: #262626;
+                z-index: 2000;
+                border-left: 4px solid #07c160;
+                animation: slideDown 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+            }
+            @keyframes slideUp {
+                from {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(-20px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
